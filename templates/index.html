@@ -89,29 +89,20 @@ button {font:inherit;cursor:pointer}
 }
 .main {flex:1;min-width:0;padding-bottom:70px}
 .hero {
-  height:250px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  background:
-    linear-gradient(90deg,#071443 4%,#092d86aa 48%,#210b66bb),
-    radial-gradient(ellipse at 65% 30%,#1b92ff,transparent 44%),
-    linear-gradient(#061037,#01071d);
-  border-bottom:1px solid #235baf;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background-image: url("/static/images/stadium.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid #235baf;
 }
-.hero::before {
-  content:"";
-  position:absolute;
-  right:-8%;
-  top:-120px;
-  width:72%;
-  height:330px;
-  border:3px solid #0cb5ff;
-  border-radius:50%;
-  transform:rotate(-18deg);
-  box-shadow:0 0 30px #147bff,0 0 90px #7e28ff;
-}
+.hero::before { display:none; }
 .hero-copy {position:relative;z-index:1;padding-left:7%}
 .hero .eyebrow {
   letter-spacing:5px;
@@ -382,6 +373,72 @@ button {font:inherit;cursor:pointer}
 .ucl-logo {
     filter: brightness(0) invert(1);
 }
+/* 경기장 배너의 중복 글씨 제거 */
+.hero h1,
+.hero p,
+.hero .eyebrow,
+.hero .subtitle {
+    display: none !important;
+}
+[hidden] {display:none!important}
+.standings-scroll {overflow-x:auto;border:1px solid #3156b3;border-radius:12px}
+.standings-table {width:100%;border-collapse:collapse;min-width:740px;background:#091942}
+.standings-table th,.standings-table td {padding:13px 10px;text-align:center;border-bottom:1px solid #243b73;font-size:13px}
+.standings-table th {background:#14316a;color:#d9e9ff;position:sticky;top:0}
+.standings-table td:nth-child(2) {text-align:left;font-weight:700}
+.standings-team {display:flex;align-items:center;gap:10px}
+.standings-team img {width:27px;height:27px;object-fit:contain}
+.standings-table tr:hover {background:#10265a}
+.standings-table .direct td:first-child {border-left:4px solid #16bd75}
+.standings-table .playoff td:first-child {border-left:4px solid #f2bc3f}
+.standings-table .out td:first-child {border-left:4px solid #d34d5b}
+.standings-table td:last-child {font-weight:900;color:#6fd0ff}
+.my-card {background:#0b1a4c;border:1px solid #3156b3;border-radius:10px;padding:18px;margin:10px 0;font-weight:750}
+.my-detail {font-size:13px;color:#a8b8de;margin:9px 0}
+.my-actions {display:flex;flex-wrap:wrap;gap:8px}
+.my-actions button {background:#132d63;border:1px solid #4977c5;border-radius:7px;padding:9px 14px;color:white}
+.my-actions button.chosen {background:#0078e6}
+.my-actions button.cancel {background:#55233c;border-color:#a64e71}
+
+/* 선수 기록실 */
+.records-tabs {display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.records-tabs button {background:#102657;color:#d9e9ff;border:1px solid #446ab0;border-radius:9px;padding:10px 15px}
+.records-tabs button.selected {background:#0067da;color:white;border-color:#41baff}
+.records-scroll {overflow-x:auto;border:1px solid #3156b3;border-radius:12px}
+.records-table {width:100%;border-collapse:collapse;min-width:580px;background:#091942}
+.records-table th,.records-table td {padding:13px 12px;border-bottom:1px solid #243b73;text-align:left;font-size:13px}
+.records-table th {background:#14316a;color:#d9e9ff}
+.records-table td:first-child {width:60px;text-align:center;font-weight:800}
+.records-table td:last-child {font-weight:850;color:#70d0ff;text-align:right}
+.records-team {display:flex;align-items:center;gap:10px}
+.records-team img {width:27px;height:27px;object-fit:contain}
+.records-note {font-size:12px;color:#a8b8de;margin:12px 0}
+
+
+/* 통계 대시보드 */
+.stats-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.stats-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.stats-panel {background:linear-gradient(130deg,#10285d,#08173c);border:1px solid #3156b3;border-radius:12px;padding:20px;margin-bottom:12px;min-width:0}
+.stats-panel strong {display:block;font-size:28px;margin-top:8px;color:#79d4ff}
+.stats-panel h3 {font-size:17px;margin:0 0 18px}
+.stats-label,.stats-panel small {font-size:12px;color:#b3c7ed}
+.stats-panel small {display:block;margin-top:7px}
+.stats-row {display:grid;grid-template-columns:76px 1fr 56px;gap:10px;align-items:center;margin:14px 0;font-size:13px}
+.stats-track {height:13px;background:#203967;border-radius:9px;overflow:hidden}
+.stats-fill {height:100%;background:linear-gradient(90deg,#0079f8,#48d1ff);border-radius:9px}
+.stats-row:nth-child(2) .stats-fill {background:linear-gradient(90deg,#7c879d,#c2d1e8)}
+.stats-row:nth-child(3) .stats-fill {background:linear-gradient(90deg,#763de8,#b981ff)}
+.stats-popular-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid #294578;padding:16px 0;font-size:13px}
+.stats-popular-info {display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.stats-popular-crest {width:38px;height:38px;object-fit:contain}
+.stats-popular-vs {font-weight:800;color:#e4efff}
+.stats-popular-meta {color:#a8b8de;font-size:11px;margin-top:5px}
+.stats-popular-vote {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stats-popular-vote button {background:#132d63;border:1px solid #4977c5;border-radius:7px;padding:9px 12px;color:#fff;font-weight:700}
+.stats-popular-vote button:hover,.stats-popular-vote button.chosen {background:#0078e6;border-color:#53c8ff}
+.stats-popular-vote button:disabled {opacity:.45;cursor:not-allowed}
+.stats-popular-count {font-size:20px;color:#63cfff;min-width:55px;text-align:right}
+@media(max-width:900px) {.stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.stats-columns {grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -397,9 +454,10 @@ button {font:inherit;cursor:pointer}
   </div>
   <nav>
     <a class="active" href="#home">홈</a>
-    <a href="#games">경기</a>
-    <a href="#games">통계</a>
-    <a href="#games">내 예측</a>
+    <a href="#games" id="top-games-link">경기</a>
+    <a href="#statistics" class="statistics-link">통계</a>
+    <a href="#records" class="records-link">기록</a>
+    <a href="#my-predictions" class="my-link">내 예측</a>
   </nav>
   <div class="right-icons">♧　♙</div>
 </header>
@@ -414,10 +472,11 @@ button {font:inherit;cursor:pointer}
       CHAMPIONS<br>LEAGUE
     </div>
     <a class="current" href="#home">⌂　홈</a>
-    <a href="#games">▦　경기 일정</a>
-    <a href="#games">▥　리그 순위</a>
-    <a href="#games">▤　통계</a>
-    <a href="#games">♙　내 예측</a>
+    <a href="#games" id="games-link">▦　경기 일정</a>
+    <a href="#standings" id="standings-link">▥　리그 순위</a>
+    <a href="#statistics" class="statistics-link">▤　통계</a>
+    <a href="#records" class="records-link">▤　선수 기록</a>
+    <a href="#my-predictions" class="my-link">♙　내 예측</a>
   </aside>
 
   <main class="main" id="home">
@@ -445,246 +504,560 @@ button {font:inherit;cursor:pointer}
       <div id="matches" aria-live="polite"></div>
 
       <p class="disclaimer">
-        ※ 경기 일정, 최근 전적 및 배당률은 시연용 가상 데이터입니다.
-        실제 베팅 기능은 제공하지 않습니다.
-        현재는 클릭마다 투표가 추가되는 데모 방식입니다.
+        ※ 경기 일정과 최근 전적은 football-data.org API에서 조회합니다. 배당률은 제공되지 않습니다.
+        실제 베팅 기능은 제공하지 않습니다. 브라우저별 경기당 한 개의 예측을 저장하며 수정·취소할 수 있습니다.
       </p>
     </div>
+    <section class="content" id="standings" hidden>
+      <div class="section-head"><h2>🏆 챔피언스리그 리그 순위</h2><button class="filter" type="button" id="standings-refresh">새로고침</button></div>
+      <p class="disclaimer">실제 UEFA 챔피언스리그 순위 · football-data.org 제공 · 최대 15분 캐시</p>
+      <div class="standings-scroll"><table class="standings-table">
+        <thead><tr><th>순위</th><th>구단</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득점</th><th>실점</th><th>득실</th><th>승점</th></tr></thead>
+        <tbody id="standings-body"><tr><td colspan="10">순위를 불러오는 중...</td></tr></tbody>
+      </table></div>
+      <p class="disclaimer">리그 페이즈 기준: 1~8위 16강 직행, 9~24위 플레이오프, 25위 이하 탈락.</p>
+    </section>
+    <section class="content" id="statistics" hidden>
+      <div class="section-head"><h2>📊 승부 예측 통계</h2><button class="filter" type="button" id="statistics-refresh">새로고침</button></div>
+      <p class="disclaimer">실제 사이트 투표 데이터 기준 · 기존 익명 투표 포함 · 브라우저별 내 예측</p>
+      <div class="stats-grid">
+        <div class="stats-panel"><div class="stats-label">전체 투표</div><strong id="stats-total">—</strong></div>
+        <div class="stats-panel"><div class="stats-label">예측 참여 경기</div><strong id="stats-matches">—</strong></div>
+        <div class="stats-panel"><div class="stats-label">내 예측</div><strong id="stats-mine">—</strong></div>
+        <div class="stats-panel"><div class="stats-label">내 예측 적중률</div><strong id="stats-accuracy">—</strong><small id="stats-accuracy-note"></small></div>
+      </div>
+      <div class="stats-columns">
+        <div class="stats-panel"><h3>전체 승·무·패 예측 비율</h3><div id="stats-overall"></div></div>
+        <div class="stats-panel"><h3>내 승·무·패 선택 비율</h3><div id="stats-personal"></div></div>
+      </div>
+      <div class="stats-panel"><h3>🔥 인기 경기 TOP 5</h3><div id="stats-popular">통계를 불러오는 중...</div></div>
+      <p class="disclaimer" id="stats-error" role="status"></p>
+    </section>
+    <section class="content" id="records" hidden>
+      <div class="section-head"><h2>⚽ 챔피언스리그 기록실</h2><button class="filter" type="button" id="records-refresh">새로고침</button></div>
+      <div class="records-tabs" id="records-tabs">
+        <button type="button" data-record="goals" class="selected">득점 순위</button>
+        <button type="button" data-record="assists">도움 순위</button>
+        <button type="button" data-record="clean">팀 클린시트</button>
+        <button type="button" data-record="team-goals">팀 득점 순위</button>
+      </div>
+      <p class="records-note" id="records-note">실제 API 데이터를 조회합니다. 제공되지 않는 기록은 표시하지 않습니다.</p>
+      <div class="records-scroll"><table class="records-table"><thead id="records-head"></thead><tbody id="records-body"><tr><td>기록 메뉴를 선택하세요.</td></tr></tbody></table></div>
+    </section>
+    <section class="content" id="my-predictions" hidden>
+      <div class="section-head"><h2>♙ 내 예측</h2><button class="filter" id="my-refresh" type="button">새로고침</button></div>
+      <p class="disclaimer">이 브라우저에 저장된 사용자 ID 기준입니다. 로그인 계정과 연동되지 않습니다.</p>
+      <div id="my-list" aria-live="polite"></div>
+    </section>
   </main>
 </div>
 
 <nav class="mobile-nav">
   <a href="#home">⌂ 홈</a>
-  <a href="#games">⚽ 경기</a>
-  <a href="#games">▥ 통계</a>
-  <a href="#games">♙ 내 예측</a>
+  <a href="#games" id="mobile-games-link">⚽ 경기</a>
+  <a href="#standings" id="mobile-standings-link">▥ 순위</a>
+  <a href="#statistics" class="statistics-link">▤ 통계</a>
+  <a href="#records" class="records-link">⚽ 기록</a>
+  <a href="#my-predictions" class="my-link">♙ 내 예측</a>
 </nav>
 
 <script>
-// 팀 엠블럼 이미지 주소
-const teamLogos = {
-  "토트넘": "https://resources.premierleague.com/premierleague/badges/50/t6.png",
-  "아스널": "https://resources.premierleague.com/premierleague/badges/50/t3.png",
-  "리버풀": "https://resources.premierleague.com/premierleague/badges/50/t14.png",
-  "맨시티": "https://resources.premierleague.com/premierleague/badges/50/t43.png",
-  "맨체스터 시티": "https://resources.premierleague.com/premierleague/badges/50/t43.png",
-  "레알 마드리드": "https://crests.football-data.org/86.png",
-  "바르셀로나": "https://crests.football-data.org/81.png",
-"FC 바르셀로나": "https://crests.football-data.org/81.png",
-  "바이에른 뮌헨": "https://crests.football-data.org/5.png",
-  "PSG": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-  "파리 생제르맹": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-};
-
-const formNames = {W:"승",D:"무",L:"패"};
-const choices = ["홈 승","무승부","원정 승"];
+const choices = ["홈 승", "무승부", "원정 승"];
+const formNames = {W:"승", D:"무", L:"패"};
+let activeMatches = [];
+const userIdKey = "football-pick-browser-id";
+let userId = localStorage.getItem(userIdKey);
+if (!userId || !/^[0-9a-f-]{36}$/.test(userId)) {
+  userId = crypto.randomUUID();
+  localStorage.setItem(userIdKey, userId);
+}
+const myChoices = new Map();
+async function refreshMyChoices() {
+  const res = await fetch(`/api/my-predictions?user_id=${encodeURIComponent(userId)}`);
+  const data = await res.json();
+  if (!res.ok) throw Error(data.error || "내 예측 조회 실패");
+  myChoices.clear();
+  data.forEach(p => myChoices.set(p.match_id, p));
+  document.querySelectorAll(".match").forEach(card => {
+    const id = Number(card.dataset.matchId);
+    const choice = myChoices.get(id)?.choice;
+    card.querySelectorAll(".vote-buttons button").forEach((btn, i) => btn.classList.toggle("chosen", i === choice));
+  });
+  return data;
+}
+async function loadMyPredictions() {
+  const target = document.getElementById("my-list");
+  target.textContent = "내 예측 불러오는 중...";
+  try {
+    const data = await refreshMyChoices();
+    target.replaceChildren();
+    if (!data.length) { target.textContent = "아직 저장한 예측이 없습니다. 경기 일정에서 예측해 보세요."; return; }
+    for (const p of data) {
+      const card = el("div", "my-card");
+      card.append(el("div", "", `${p.home} VS ${p.away}`));
+      card.append(el("div", "my-detail", `${p.match_date || "일정 미정"} · 선택: ${choices[p.choice]}`));
+      const actions = el("div", "my-actions");
+      choices.forEach((label, choice) => {
+        const btn = el("button", choice === p.choice ? "chosen" : "", label);
+        btn.type = "button";
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            const res = await fetch("/api/predict", {method:"POST", headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({match_id:p.match_id, choice, user_id:userId})});
+            const result = await res.json();
+            if (!res.ok) throw Error(result.error || "수정 실패");
+            await loadMyPredictions();
+            updateStats(p.match_id).catch(()=>{});
+          } catch(e) { alert(e.message); btn.disabled = false; }
+        };
+        actions.append(btn);
+      });
+      const cancel = el("button", "cancel", "예측 취소");
+      cancel.type = "button";
+      cancel.onclick = async () => {
+        if (!confirm("이 경기의 예측을 취소할까요?")) return;
+        try {
+          const res = await fetch(`/api/my-predictions/${p.match_id}?user_id=${encodeURIComponent(userId)}`, {method:"DELETE"});
+          const result = await res.json();
+          if (!res.ok) throw Error(result.error || "취소 실패");
+          await loadMyPredictions();
+          updateStats(p.match_id).catch(()=>{});
+        } catch(e) { alert(e.message); }
+      };
+      actions.append(cancel);
+      card.append(actions);
+      target.append(card);
+    }
+  } catch(e) { target.textContent = e.message; }
+}
 
 function el(tag, cls, txt) {
   const x = document.createElement(tag);
-  if(cls) x.className = cls;
-  if(txt !== undefined) x.textContent = txt;
+  if (cls) x.className = cls;
+  if (txt !== undefined && txt !== null) x.textContent = txt;
   return x;
 }
 
-// 팀 로고 생성
-function club(name, code) {
-  const x = el("div","club");
-  const crest = el("div","crest");
-
-  if(teamLogos[name]) {
+function club(name, code, crestUrl) {
+  const root = el("div", "club");
+  const crest = el("div", "crest");
+  if (crestUrl && /^https:\/\//.test(crestUrl)) {
     const img = document.createElement("img");
-    img.src = teamLogos[name];
-    img.alt = name + " 엠블럼";
+    img.src = crestUrl;
+    img.alt = `${name} 엠블럼`;
     img.loading = "lazy";
-
-    img.onerror = () => {
-      crest.textContent = code;
-    };
-
+    img.onerror = () => { crest.textContent = code || "⚽"; };
     crest.append(img);
   } else {
-    crest.textContent = code;
+    crest.textContent = code || "⚽";
   }
-
-  x.append(crest, el("div","",name));
-  return x;
-}
-
-// 최근 5경기 표시
-function formBlock(team, form) {
-  const root = el("div","form-team");
-  root.append(el("div","name",team));
-
-  const badges = el("div","badges");
-  for(const letter of form) {
-    badges.append(
-      el("span","badge " + letter,formNames[letter] || "?")
-    );
-  }
-  root.append(badges);
-
-  const wins = [...form].filter(x=>x==="W").length;
-  const draws = [...form].filter(x=>x==="D").length;
-  const losses = [...form].filter(x=>x==="L").length;
-
-  root.append(
-    el("div","form-summary",`${wins}승 ${draws}무 ${losses}패`)
-  );
+  root.append(crest, el("div", "", name || "미정"));
   return root;
 }
 
-// 예측 통계
+function formBlock(team, form) {
+  const root = el("div", "form-team");
+  root.append(el("div", "name", team));
+  if (!form) {
+    root.append(el("div", "form-summary", "최근 전적 정보 없음"));
+    return root;
+  }
+  const badges = el("div", "badges");
+  for (const letter of form) badges.append(el("span", "badge " + letter, formNames[letter] || "?"));
+  root.append(badges);
+  const wins = [...form].filter(x => x === "W").length;
+  const draws = [...form].filter(x => x === "D").length;
+  const losses = [...form].filter(x => x === "L").length;
+  root.append(el("div", "form-summary", `${wins}승 ${draws}무 ${losses}패`));
+  return root;
+}
+
 async function updateStats(id) {
   const res = await fetch(`/api/results/${id}`);
-  if(!res.ok) throw Error("통계 조회 실패");
-
+  if (!res.ok) throw Error("통계 조회 실패");
   const data = await res.json();
-
-  document.getElementById(`total-${id}`).textContent =
-    `예측 현황 (총 ${data.total}표)`;
-
-  data.percentages.forEach((p,i)=>{
-    document.getElementById(`fill-${id}-${i}`).style.width = p + "%";
-    document.getElementById(`pct-${id}-${i}`).textContent = p + "%";
+  const title = document.getElementById(`total-${id}`);
+  if (!title) return;
+  title.textContent = `예측 현황 (총 ${data.total}표)`;
+  data.percentages.forEach((p, i) => {
+    const fill = document.getElementById(`fill-${id}-${i}`);
+    const pct = document.getElementById(`pct-${id}-${i}`);
+    if (fill) fill.style.width = p + "%";
+    if (pct) pct.textContent = p + "%";
   });
 }
 
-// 투표 저장
 async function vote(id, choice, button) {
   const msg = document.getElementById(`msg-${id}`);
   msg.textContent = "저장 중...";
-
   try {
-    const res = await fetch("/api/predict",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({match_id:id,choice})
+    const res = await fetch("/api/predict", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({match_id:id, choice, user_id:userId})
     });
-
     const data = await res.json();
-    if(!res.ok) throw Error(data.error || "저장 실패");
-
-    button.parentNode.querySelectorAll("button").forEach(b=>{
-      b.classList.remove("chosen");
-    });
+    if (!res.ok) throw Error(data.error || "저장 실패");
+    button.parentNode.querySelectorAll("button").forEach(b => b.classList.remove("chosen"));
     button.classList.add("chosen");
-
-    msg.textContent = "예측이 저장되었습니다.";
+    msg.textContent = "예측이 저장되었습니다. (변경 가능)";
+    myChoices.set(id, {choice});
     await updateStats(id);
-  } catch(e) {
-    msg.textContent = e.message;
-  }
+  } catch (e) { msg.textContent = e.message; }
 }
 
-// 경기 카드 생성
 function matchCard(m) {
-  const card = el("article","match");
-
-  // 경기 정보
-  const a = el("div","cell");
-  const meta = el("div","meta");
-  meta.append(
-    el("span","pill",m.stage || "UCL · DEMO"),
-    el("span","",m.date || "일정 미정")
-  );
+  const card = el("article", "match");
+  card.dataset.matchId = String(m.id);
+  const a = el("div", "cell");
+  const meta = el("div", "meta");
+  const stage = m.stage === "LEAGUE_STAGE" ? "UCL · 리그 단계" : `UCL · ${m.stage || "경기"}`;
+  meta.append(el("span", "pill", stage), el("span", "", m.date ? `${m.date} (KST)` : "일정 미정"));
   a.append(meta);
-
-  const vs = el("div","versus");
-  vs.append(
-    club(m.home,m.homeCode || "HOME"),
-    el("span","vs","VS"),
-    club(m.away,m.awayCode || "AWAY")
-  );
+  const vs = el("div", "versus");
+  vs.append(club(m.home, m.homeCode, m.homeCrest), el("span", "vs", "VS"), club(m.away, m.awayCode, m.awayCrest));
   a.append(vs);
 
-  // 최근 전적
-  const b = el("div","cell");
-  const forms = el("div","form-pair");
-  forms.append(
-    formBlock(m.home,m.homeForm || "DDDDD"),
-    formBlock(m.away,m.awayForm || "DDDDD")
-  );
+  const b = el("div", "cell");
+  const forms = el("div", "form-pair");
+  const homeForm = formBlock(m.home, m.homeForm);
+  const awayForm = formBlock(m.away, m.awayForm);
+  homeForm.dataset.teamId = m.homeTeamId || "";
+  awayForm.dataset.teamId = m.awayTeamId || "";
+  forms.append(homeForm, awayForm);
   b.append(forms);
 
-  // 예측 버튼과 배당률
-  const c = el("div","cell");
-  c.append(el("div","predict-title","승부 예측하기"));
-
-  const buttons = el("div","vote-buttons");
-  choices.forEach((label,i)=>{
-    const button = el("button","",label);
+  const c = el("div", "cell");
+  c.append(el("div", "predict-title", "승부 예측하기"));
+  const buttons = el("div", "vote-buttons");
+  choices.forEach((label, i) => {
+    const button = el("button", "", label);
     button.type = "button";
-    button.onclick = ()=>vote(m.id,i,button);
+    button.onclick = () => vote(m.id, i, button);
     buttons.append(button);
   });
   c.append(buttons);
-
-  const odds = el("div","odds");
-  (m.odds || ["-","-","-"]).forEach(n=>{
-    odds.append(el("span","",String(n)));
-  });
-  c.append(
-    odds,
-    el("div","tiny","배당률: 시연용 가상 수치")
-  );
-
-  const msg = el("div","message");
+  const odds = el("div", "odds");
+  ["-", "-", "-"].forEach(n => odds.append(el("span", "", n)));
+  c.append(odds, el("div", "tiny", "배당률: 데이터 제공되지 않음"));
+  const msg = el("div", "message");
   msg.id = `msg-${m.id}`;
   c.append(msg);
 
-  // 예측 통계
-  const d = el("div","cell");
-  const title = el("div","stats-title","예측 현황");
+  const d = el("div", "cell");
+  const title = el("div", "stats-title", "예측 현황");
   title.id = `total-${m.id}`;
   d.append(title);
-
-  choices.forEach((label,i)=>{
-    const row = el("div","stat");
-    const bar = el("div","bar");
-    const fill = el("div","fill");
-    const pct = el("span","percent","0%");
-
+  choices.forEach((label, i) => {
+    const row = el("div", "stat");
+    const bar = el("div", "bar");
+    const fill = el("div", "fill");
     fill.id = `fill-${m.id}-${i}`;
+    const pct = el("span", "percent", "0%");
     pct.id = `pct-${m.id}-${i}`;
-
     bar.append(fill);
-    row.append(el("span","",label),bar,pct);
+    row.append(el("span", "", label), bar, pct);
     d.append(row);
   });
-
-  card.append(a,b,c,d);
+  card.append(a, b, c, d);
   return card;
 }
 
-// 서버에서 경기 불러오기
-async function load() {
-  const target = document.getElementById("matches");
+// 무료 API 호출 제한을 고려해 팀 전적을 순차 조회합니다.
+// 경기 목록에서 처음 8경기에 등장하는 팀부터 조회합니다.
+const teamFormMemory = new Map();
+let formLoadGeneration = 0;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-  try {
-    const res = await fetch("/api/matches");
-    if(!res.ok) throw Error("경기 목록 조회 실패");
-
-    const matches = await res.json();
-    target.replaceChildren(...matches.map(matchCard));
-
-    await Promise.all(matches.map(m=>updateStats(m.id)));
-  } catch(e) {
-    target.textContent = e.message;
+async function loadFormsForVisibleMatches(matches) {
+  const generation = ++formLoadGeneration;
+  const ids = [...new Set(matches.slice(0, 8).flatMap(m => [m.homeTeamId, m.awayTeamId]))]
+    .filter(id => Number.isInteger(id));
+  for (const id of ids) {
+    if (generation !== formLoadGeneration) return;
+    if (!teamFormMemory.has(id)) {
+      try {
+        const response = await fetch(`/api/team/${id}/form`);
+        if (!response.ok) throw Error("조회 실패");
+        const data = await response.json();
+        teamFormMemory.set(id, data.form || "");
+      } catch (e) {
+        // 실패한 팀은 정보 없음으로 유지
+      }
+      // 무료 API의 분당 호출 한도를 초과하지 않도록 간격 유지
+      await sleep(7000);
+    }
+    if (generation !== formLoadGeneration) return;
+    document.querySelectorAll(`.form-team[data-team-id="${id}"]`).forEach(node => {
+      const name = node.querySelector(".name")?.textContent || "";
+      node.replaceWith(formBlock(name, teamFormMemory.get(id) || ""));
+      // 새 요소에도 팀 ID 유지
+      const updated = [...document.querySelectorAll(".form-team")].find(el =>
+        !el.dataset.teamId && el.querySelector(".name")?.textContent === name);
+      if (updated) updated.dataset.teamId = String(id);
+    });
   }
 }
 
-load();
-
-// 15초마다 통계 갱신
-setInterval(()=>{
-  document.querySelectorAll(".match").forEach(card=>{
-    const title = card.querySelector(".stats-title");
-    if(title) {
-      const id = title.id.replace("total-","");
-      updateStats(id).catch(()=>{});
+async function load() {
+  const target = document.getElementById("matches");
+  try {
+    const res = await fetch("/api/matches");
+    const data = await res.json();
+    if (!res.ok) throw Error(data.error || "경기 목록 조회 실패");
+    activeMatches = data;
+    target.replaceChildren(...data.map(matchCard));
+    await refreshMyChoices();
+    if (!data.length) target.textContent = "예정된 챔피언스리그 경기가 없습니다.";
+    await Promise.allSettled(data.map(m => updateStats(m.id)));
+    loadFormsForVisibleMatches(data);
+  } catch (e) { target.textContent = e.message; }
+}
+// 순위 화면 전환 및 실제 순위 조회
+let standingsLoaded = false;
+async function loadStandings(force = false) {
+  if (standingsLoaded && !force) return;
+  const body = document.getElementById("standings-body");
+  body.replaceChildren();
+  const pending = document.createElement("tr");
+  const pendingCell = document.createElement("td");
+  pendingCell.colSpan = 10;
+  pendingCell.textContent = "실제 순위 데이터를 불러오는 중...";
+  pending.append(pendingCell);
+  body.append(pending);
+  try {
+    const response = await fetch("/api/standings");
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "순위 조회 실패");
+    body.replaceChildren();
+    for (const team of data.table) {
+      const tr = document.createElement("tr");
+      tr.className = team.position <= 8 ? "direct" : team.position <= 24 ? "playoff" : "out";
+      const values = [team.position, null, team.played, team.won, team.draw, team.lost,
+                      team.goalsFor, team.goalsAgainst, team.goalDifference, team.points];
+      for (const value of values) {
+        const td = document.createElement("td");
+        if (value === null) {
+          const wrap = document.createElement("div");
+          wrap.className = "standings-team";
+          if (team.crest) {
+            const img = document.createElement("img");
+            img.src = team.crest;
+            img.alt = "";
+            img.loading = "lazy";
+            wrap.append(img);
+          }
+          const name = document.createElement("span");
+          name.textContent = team.name;
+          wrap.append(name);
+          td.append(wrap);
+        } else td.textContent = String(value ?? "-");
+        tr.append(td);
+      }
+      body.append(tr);
     }
+    if (!data.table.length) body.textContent = "순위 데이터가 없습니다.";
+    standingsLoaded = true;
+  } catch (error) {
+    body.replaceChildren();
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 10;
+    td.textContent = error.message;
+    tr.append(td);
+    body.append(tr);
+  }
+}
+
+// 챔피언스리그 선수/팀 기록실
+let recordTab = "goals";
+const recordsData = new Map();
+function recordCell(row, text) {
+  const cell = document.createElement("td");
+  cell.textContent = text === null || text === undefined ? "-" : String(text);
+  row.append(cell);
+  return cell;
+}
+function recordTeamCell(row, name, crest, secondary) {
+  const cell = document.createElement("td");
+  const wrap = el("div", "records-team");
+  if (crest && /^https:\/\//.test(crest)) {
+    const img = document.createElement("img");
+    img.src = crest; img.alt = ""; img.loading = "lazy";
+    wrap.append(img);
+  }
+  const text = el("div", "", name);
+  if (secondary) {
+    const sub = el("div", "", secondary);
+    sub.style.cssText = "font-size:11px;color:#a8b8de;margin-top:4px";
+    text.append(sub);
+  }
+  wrap.append(text); cell.append(wrap); row.append(cell);
+}
+async function loadRecords(force = false) {
+  const body = document.getElementById("records-body");
+  const head = document.getElementById("records-head");
+  const note = document.getElementById("records-note");
+  document.querySelectorAll("#records-tabs button").forEach(b => b.classList.toggle("selected", b.dataset.record === recordTab));
+  body.replaceChildren();
+  const loading = document.createElement("tr"); recordCell(loading, "실제 기록을 불러오는 중..."); body.append(loading);
+  try {
+    let data;
+    if (!force && recordsData.has(recordTab)) data = recordsData.get(recordTab);
+    else {
+      const url = recordTab === "clean" ? "/api/records/team-clean-sheets" :
+        recordTab === "team-goals" ? "/api/standings" : "/api/records/scorers";
+      const response = await fetch(url);
+      data = await response.json();
+      if (!response.ok) throw Error(data.error || "기록 조회 실패");
+      recordsData.set(recordTab, data);
+    }
+    const headers = recordTab === "clean" ? ["순위", "구단", "경기", "무실점"] :
+      recordTab === "team-goals" ? ["순위", "구단", "경기", "득점"] :
+      recordTab === "assists" ? ["순위", "선수 / 소속팀", "출전", "도움"] : ["순위", "선수 / 소속팀", "출전", "득점"];
+    head.replaceChildren(); const hr = document.createElement("tr");
+    headers.forEach(h => {const th = document.createElement("th"); th.textContent = h; hr.append(th);}); head.append(hr);
+    let rows;
+    if (recordTab === "clean") rows = data.rows || [];
+    else if (recordTab === "team-goals") rows = [...(data.table || [])].sort((a,b) => (b.goalsFor || 0) - (a.goalsFor || 0));
+    else rows = [...(data.rows || [])].filter(r => Number.isFinite(r[recordTab === "goals" ? "goals" : "assists"]))
+      .sort((a,b) => (b[recordTab] || 0) - (a[recordTab] || 0));
+    body.replaceChildren();
+    rows.forEach((item, i) => {
+      const tr = document.createElement("tr"); recordCell(tr, i+1);
+      if (recordTab === "clean") {
+        recordTeamCell(tr, item.name, item.crest); recordCell(tr, item.played); recordCell(tr, item.cleanSheets);
+      } else if (recordTab === "team-goals") {
+        recordTeamCell(tr, item.name, item.crest); recordCell(tr, item.played); recordCell(tr, item.goalsFor);
+      } else {
+        recordTeamCell(tr, item.name, item.crest, item.team); recordCell(tr, item.playedMatches);
+        recordCell(tr, item[recordTab]);
+      }
+      body.append(tr);
+    });
+    if (!rows.length) {const tr = document.createElement("tr"); const td = recordCell(tr, "표시할 기록이 없습니다. API 제공 범위를 확인하세요."); td.colSpan = 4; body.append(tr);}
+    note.textContent = recordTab === "clean" ? "팀 기준 클린시트입니다. 골키퍼 개인 무실점 기록이 아닙니다." :
+      recordTab === "assists" ? "API가 도움 수치를 제공한 선수만 표시합니다. 전체 도움 순위가 아닐 수 있습니다." :
+      "football-data.org 실제 기록 · 최대 15분 캐시 (API 제공 범위에 따름)";
+  } catch (e) {
+    body.replaceChildren(); const tr = document.createElement("tr");
+    const td = recordCell(tr, e.message); td.colSpan = 4; body.append(tr);
+    note.textContent = "실제 데이터를 불러오지 못했습니다. 가상 기록은 표시하지 않습니다.";
+  }
+}
+document.querySelectorAll("#records-tabs button").forEach(btn => btn.addEventListener("click", () => {
+  recordTab = btn.dataset.record; loadRecords();
+}));
+document.querySelectorAll(".records-link").forEach(link => link.addEventListener("click", () => showSection("records")));
+document.getElementById("records-refresh").addEventListener("click", () => {recordsData.clear(); loadRecords(true);});
+
+
+// 승부 예측 통계 대시보드
+function renderStatBars(targetId, counts) {
+  const target = document.getElementById(targetId);
+  target.replaceChildren();
+  const total = counts.reduce((a,b) => a+b, 0);
+  choices.forEach((label, i) => {
+    const pct = total ? (counts[i] * 100 / total).toFixed(1) : "0.0";
+    const row = el("div", "stats-row");
+    const track = el("div", "stats-track");
+    const fill = el("div", "stats-fill");
+    fill.style.width = pct + "%";
+    track.append(fill);
+    row.append(el("span", "", label), track, el("span", "", pct + "%"));
+    target.append(row);
   });
-},15000);
+}
+async function loadStatistics() {
+  const error = document.getElementById("stats-error");
+  error.textContent = "통계를 불러오는 중...";
+  try {
+    const response = await fetch(`/api/statistics?user_id=${encodeURIComponent(userId)}`, {cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "통계 조회 실패");
+    document.getElementById("stats-total").textContent = data.totalVotes.toLocaleString() + "표";
+    document.getElementById("stats-matches").textContent = data.matchCount + "경기";
+    document.getElementById("stats-mine").textContent = data.myCount + "경기";
+    const accuracy = data.accuracy;
+    document.getElementById("stats-accuracy").textContent = accuracy.rate === null ? "—" : accuracy.rate + "%";
+    document.getElementById("stats-accuracy-note").textContent = accuracy.status === "unavailable" ?
+      "종료 경기 API 조회 불가" : `${accuracy.correct}/${accuracy.evaluated}경기 적중 (종료 경기 기준)`;
+    renderStatBars("stats-overall", data.counts);
+    renderStatBars("stats-personal", data.myCounts);
+    const popular = document.getElementById("stats-popular");
+    popular.replaceChildren();
+    if (!data.popular.length) popular.textContent = "아직 투표가 없습니다.";
+    data.popular.forEach((m, i) => {
+      const row = el("div", "stats-popular-row");
+      const info = el("div", "stats-popular-info");
+      const names = el("div", "");
+      names.append(el("div", "stats-popular-vs", `${i+1}위 · ${m.home || m.name} ${m.away ? "VS " + m.away : ""}`));
+      names.append(el("div", "stats-popular-meta", m.date || (m.canVote ? "예측 가능" : "현재 예측 불가")));
+      if (m.homeCrest && /^https:\/\//.test(m.homeCrest)) {
+        const img = el("img", "stats-popular-crest"); img.src = m.homeCrest; img.alt = "홈팀 엠블럼"; img.loading = "lazy"; info.append(img);
+      }
+      info.append(names);
+      if (m.awayCrest && /^https:\/\//.test(m.awayCrest)) {
+        const img = el("img", "stats-popular-crest"); img.src = m.awayCrest; img.alt = "원정팀 엠블럼"; img.loading = "lazy"; info.append(img);
+      }
+      const actions = el("div", "stats-popular-vote");
+      const myChoice = myChoices.get(m.matchId)?.choice;
+      choices.forEach((label, choice) => {
+        const btn = el("button", myChoice === choice ? "chosen" : "", label);
+        btn.type = "button"; btn.disabled = !m.canVote;
+        btn.title = m.canVote ? `${label} 예측하기` : "예정된 경기만 투표할 수 있습니다";
+        btn.onclick = async () => {
+          actions.querySelectorAll("button").forEach(b => b.disabled = true);
+          try {
+            const res = await fetch("/api/predict", {method:"POST",headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({match_id:m.matchId,choice,user_id:userId})});
+            const result = await res.json();
+            if (!res.ok) throw Error(result.error || "투표 실패");
+            myChoices.set(m.matchId, {choice});
+            await loadStatistics();
+            updateStats(m.matchId).catch(() => {});
+          } catch(e) { alert(e.message); actions.querySelectorAll("button").forEach(b => b.disabled = false); }
+        };
+        actions.append(btn);
+      });
+      row.append(info, actions, el("strong", "stats-popular-count", `${m.votes}표`));
+      popular.append(row);
+    });
+    error.textContent = "";
+  } catch(e) { error.textContent = "통계를 불러오지 못했습니다: " + e.message; }
+}
+document.querySelectorAll(".statistics-link").forEach(link => link.addEventListener("click", () => showSection("statistics")));
+document.getElementById("statistics-refresh").addEventListener("click", loadStatistics);
+
+function showSection(section) {
+  document.getElementById("games").hidden = section !== "games";
+  document.getElementById("standings").hidden = section !== "standings";
+  document.getElementById("my-predictions").hidden = section !== "my";
+  document.getElementById("records").hidden = section !== "records";
+  document.getElementById("statistics").hidden = section !== "statistics";
+  if (section === "statistics") loadStatistics();
+  if (section === "records") loadRecords();
+  if (section === "standings") loadStandings();
+  if (section === "my") loadMyPredictions();
+}
+for (const id of ["standings-link", "mobile-standings-link"]) {
+  document.getElementById(id).addEventListener("click", () => showSection("standings"));
+}
+for (const id of ["games-link", "mobile-games-link", "top-games-link"]) {
+  document.getElementById(id).addEventListener("click", () => showSection("games"));
+}
+document.querySelectorAll(".my-link").forEach(link => link.addEventListener("click", () => showSection("my")));
+document.getElementById("my-refresh").addEventListener("click", loadMyPredictions);
+document.getElementById("standings-refresh").addEventListener("click", () => loadStandings(true));
+if (location.hash === "#standings") showSection("standings");
+if (location.hash === "#records") showSection("records");
+if (location.hash === "#statistics") showSection("statistics");
+if (location.hash === "#my-predictions") showSection("my");
+load();
+// 5분마다 서버의 경기 목록 갱신. 서버는 15분간 API 응답 캐시.
+setInterval(load, 5 * 60 * 1000);
+setInterval(() => activeMatches.forEach(m => updateStats(m.id).catch(() => {})), 15000);
 </script>
 </body>
 </html>
